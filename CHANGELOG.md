@@ -6,6 +6,10 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 
 ## Unreleased
 
+- Nothing
+
+## [3.3.0] - 2026-12-16
+
 ### Fixed
 - Scalar header values in fixtures (e.g. `{"X-Total-Count": 42}`) are cast to strings, as some PSR-7 implementations (e.g. `guzzlehttp/psr7` 3.x) only accept string header values.
 
