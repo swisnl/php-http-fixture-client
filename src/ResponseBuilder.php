@@ -183,10 +183,31 @@ class ResponseBuilder implements ResponseBuilderInterface
         try {
             $file = $this->getMockFilePathForRequest($request, self::TYPE_HEADERS);
 
-            return json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+            return $this->normalizeHeaders(json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR));
         } catch (MockNotFoundException $e) {
             return [];
         }
+    }
+
+    /**
+     * Cast scalar header values to strings, as some PSR-7 implementations (e.g. guzzlehttp/psr7 3.x) only accept strings.
+     *
+     * @param array $headers
+     *
+     * @return array
+     */
+    protected function normalizeHeaders(array $headers): array
+    {
+        $normalize = static function ($value) {
+            return is_scalar($value) ? (string) $value : $value;
+        };
+
+        return array_map(
+            static function ($value) use ($normalize) {
+                return is_array($value) ? array_map($normalize, $value) : $normalize($value);
+            },
+            $headers
+        );
     }
 
     /**

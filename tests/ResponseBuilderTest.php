@@ -171,6 +171,24 @@ class ResponseBuilderTest extends TestCase
     /**
      * @test
      */
+    public function itCastsScalarHeaderValuesToStrings(): void
+    {
+        // arrange
+        $requestFactory = Psr17FactoryDiscovery::findRequestFactory();
+
+        // act
+        $actualResponse = $this->getBuilder()->build($requestFactory->createRequest('GET', 'https://example.com/api/scalar-headers'));
+
+        // assert
+        $this->assertSame(['42'], $actualResponse->getHeader('X-Total-Count'));
+        $this->assertSame(['1.5'], $actualResponse->getHeader('X-Ratio'));
+        $this->assertSame(['1'], $actualResponse->getHeader('X-Enabled'));
+        $this->assertSame(['1', 'two'], $actualResponse->getHeader('X-List'));
+    }
+
+    /**
+     * @test
+     */
     public function itCanBuildAResponseWithCustomStatus(): void
     {
         // arrange
